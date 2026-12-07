@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- REVIEW PROTOTYPE aoe-forms v1 (#2898): three models for how a spell's form decides which idle monsters it hits on Home. -->
+<html lang="sv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Spellcraft · AoE-former i idle / 1</title>
+    <link rel="stylesheet" href="aoe.css">
+</head>
+<body>
+    <main class="studio">
+        <aside class="brief">
+            <a class="wordmark" href="../" target="_top">✧ SPELLCRAFT <small>DESIGN STUDIES / AOE FORMS 1</small></a>
+            <p class="eyebrow">IDLE-SKÄRMEN · FORMERNAS TRÄFFYTA · #2898</p>
+            <h1>Formen avgör<br>vem som träffas.</h1>
+            <p class="intro">I dag ger en form bara ett fast antal mål i idle, och skärmen skjuter alltid på det främsta monstret. Här är tre radikalt olika regler där formen och formationen tillsammans avgör vilka monster som träffas och hur snabbt vågen faller.</p>
+            <p class="eyebrow">MODELL</p>
+            <div class="button-grid" id="studio-models"></div>
+            <p class="fine">Klickbar prototyp · <a href="https://github.com/Tiico/spellcraft-idle/issues/2898">Uppgift #2898</a><br>Formernas skada, cooldown, radie, vinkel, räckvidd, bredd, hopp och avtagande är katalogens nivå 0-värden (catalogVersion 139). HP är Fire tier 1 nod 14 (240) fördelat enligt formationen, och Spell power är +100 %. Column och Scatter är nya förslag; Pair, Pack, Leader och Swarm finns i katalogen i dag.</p>
+        </aside>
+        <section class="device-stage" aria-label="Interaktiv mobilprototyp">
+            <div class="device"><div id="phone" lang="en"></div></div>
+            <div class="device-caption"><span>●</span> PORTRAIT 390 × 844 / AOE FORMS <span>REVIEW BUILD</span></div>
+        </section>
+        <aside class="review">
+            <p class="eyebrow">MODELLEN</p>
+            <div id="notes"></div>
+            <p class="eyebrow">TID PER VÅG, SEKUNDER</p>
+            <div id="studio-table"></div>
+            <p class="fine">Tid per våg = antal kast som behövs × formens cooldown, med en enda plats i loadouten; det är talet avräkningen skulle cacha per bygge, HP och formation. "I dag" är regeln från #2772 med fasta mål per form.</p>
+        </aside>
+    </main>
+    <script src="aoe-model.js"></script>
+    <script src="aoe-ui.js"></script>
+</body>
+</html>
