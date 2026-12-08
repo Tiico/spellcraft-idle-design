@@ -1,0 +1,144 @@
+*{box-sizing:border-box}
+:root{font-family:system-ui,sans-serif;color:#efe6cd;background:#141a23;font-synthesis:none;--gold:#e9c170;--ink:#f4ead2;--muted:#9fa9bd}
+body{margin:0;background:radial-gradient(ellipse at 50% 40%,#28304a,transparent 65%)}
+button{font:inherit;cursor:pointer;color:inherit}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #f3d28a;outline-offset:2px}
+a{color:#e4c58f}
+h1,h2,h3,p{margin-top:0}
+[hidden]{display:none!important}
+
+/* Studio frame, as the other review prototypes. */
+.studio{max-width:1450px;margin:auto;padding:40px 48px 90px;display:grid;grid-template-columns:minmax(240px,1fr) auto minmax(260px,1fr);gap:56px;align-items:center;min-height:100vh}
+.brief,.review{max-width:340px}
+.wordmark{display:flex;align-items:center;gap:20px;letter-spacing:4px;text-decoration:none;font-size:23px;margin-bottom:40px}
+.wordmark small{font-size:8px;letter-spacing:1px;max-width:96px;color:#93a3ad}
+.eyebrow{font-size:9px;letter-spacing:1.7px;color:#bbab8b;font-weight:650;margin:22px 0 10px}
+.brief h1{font:40px/1.12 Georgia,serif;letter-spacing:-1.2px;margin:14px 0}
+.intro{font-size:14px;line-height:1.75;color:#aeb9c0}
+.button-grid{display:grid;gap:7px}
+.button-grid.two{grid-template-columns:1fr 1fr}
+.button-grid.three{grid-template-columns:1fr 1fr 1fr}
+.button-grid button{background:#232e3c;border:1px solid #465367;padding:9px 12px;text-align:left;font-size:12px;min-height:40px;border-radius:2px}
+.button-grid button:hover{border-color:#c7a66b;background:#303b49}
+.button-grid button[aria-pressed="true"]{border-color:#d7b775;background:#3a3421}
+.fine{font-size:10px;line-height:1.8;color:#96a4b0;margin:18px 0}
+#notes dl{margin:0;font-size:12px;line-height:1.6}
+#notes dt{font-size:9px;letter-spacing:1.4px;color:#bbab8b;font-weight:650;text-transform:uppercase;margin-top:12px}
+#notes dd{margin:2px 0 0;color:#cbd3d9}
+.device-stage{display:flex;flex-direction:column;align-items:center}
+.device{--w:390px;--h:844px;width:calc(var(--w) + 14px);height:calc(var(--h) + 14px);border:7px solid #10151e;border-radius:38px;overflow:hidden;background:#1b2236;box-shadow:0 0 0 1px #66707f,0 25px 90px #0008}
+.device-caption{display:flex;gap:8px;font-size:8px;letter-spacing:1px;margin:16px 8px;color:#92a2b2;width:100%}
+.device-caption span:first-child{color:#b1cd9b}
+.device-caption span:last-child{margin-left:auto;color:#d4bb86}
+@media (max-width:1180px){
+    .studio{grid-template-columns:1fr;justify-items:center;padding:24px 16px 60px;gap:28px}
+    .brief,.review{max-width:520px;width:100%}
+    .brief{order:2}.device-stage{order:1}.review{order:3}
+}
+@media (max-width:440px){
+    .studio{padding:0 0 40px}
+    .device{border:0;border-radius:0;width:100vw;height:100svh;box-shadow:none}
+    .device-caption{display:none}
+    .brief,.review{padding:0 16px}
+}
+
+/* ---- The phone: the game's header, the Menu between it and the bottom bar, and the toast at the Menu's foot. */
+#phone{position:relative;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;background:#1b2338;font-family:"Liberation Sans",Arial,Helvetica,sans-serif;color:var(--ink)}
+#phone img{image-rendering:auto}
+.hud{flex:none;padding:8px 8px 6px;background:linear-gradient(#18203a,#141a2e);border-bottom:2px solid #39456a;box-shadow:0 2px 0 #0b0f1c}
+.hud-top{display:flex;align-items:center;gap:8px;height:48px}
+.hud-crest{width:44px;height:44px}
+.hud-power{display:flex;flex-direction:column;line-height:1;min-width:64px}
+.hud-power small{font-size:8px;font-weight:700;letter-spacing:.6px;color:#b7b1a0}
+.hud-power strong{font-size:22px;color:#f1d28c;margin-top:3px}
+.hud-stats{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;margin-left:8px}
+.hud-stat{display:flex;align-items:center;gap:6px}
+.hud-stat img{width:16px;height:16px}
+.hud-pill{margin-left:auto;display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;font-size:12px;font-weight:700;border:5px solid transparent;border-image:url(assets/chrome-button-normal.png) 25 fill / 5px stretch}
+.hud-pill img{width:16px;height:16px}
+.hud-gear{display:grid;place-items:center;width:30px;height:30px;border:5px solid transparent;border-image:url(assets/chrome-button-normal.png) 25 fill / 5px stretch}
+.hud-gear img{width:22px;height:22px}
+.hud-shards{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+.hud-chip{display:flex;align-items:center;justify-content:center;gap:8px;height:28px;font-size:12px;font-weight:700;border:5px solid transparent;border-image:url(assets/chrome-button-normal.png) 25 fill / 5px stretch}
+.hud-chip img{width:16px;height:16px}
+
+.menu-area{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.menu-area::-webkit-scrollbar{display:none}
+
+.bar{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:4px;height:62px;padding:4px;background:#121829;border-top:2px solid #39456a}
+.bar-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700;background:none;border:6px solid transparent;border-image:url(assets/chrome-button-normal.png) 25 fill / 6px stretch}
+.bar-button.on{border-image-source:url(assets/chrome-button-primary.png)}
+.bar-icon{width:28px;height:28px}
+
+.toast{position:absolute;left:8px;right:8px;bottom:70px;z-index:20;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 10px;font-size:13px;font-weight:700;line-height:1.3;color:#f6ecd4;background:#141a2c;border:2px solid #c9a35a;box-shadow:0 0 0 2px #0b0f1c,0 8px 20px #000a}
+.toast img{width:20px;height:20px;flex:none}
+
+/* A page's picture: its icon, the padlock over a locked one and the red dot. */
+.art{--size:48px;position:relative;display:block;flex:none;width:var(--size);height:var(--size)}
+.art .icon{width:100%;height:100%;display:block}
+.locked .art .icon{filter:grayscale(1) brightness(.45)}
+.art .lock{position:absolute;left:50%;top:50%;width:calc(var(--size) * .5);height:calc(var(--size) * .5);transform:translate(-50%,-50%);filter:grayscale(.6) brightness(.85)}
+.dot{position:absolute;right:-1px;top:-1px;width:12px;height:12px;border-radius:50%;background:#e2363a;box-shadow:0 0 0 2px #2a0d12,inset -1px -2px 0 #a3192b,inset 1px 2px 0 #ff8a7e}
+.name{display:block;font-size:11px;font-weight:700;line-height:13px;white-space:nowrap;text-align:center}
+.cond{display:block;font-size:9px;font-weight:700;line-height:11px;color:#9ca3b4;white-space:nowrap;text-align:center}
+.locked .name{color:#a8acb8}
+
+/* ---- A · The Hollow map. */
+.menu-area.map{background:linear-gradient(#0c140da6,#0c140d33 22%,#0c140d26 60%,#0c140d59),url(assets/bg-grove.png) center top / cover no-repeat;background-attachment:local}
+.trail{position:absolute;left:0;top:0;pointer-events:none}
+.trail-edge{fill:none;stroke:#3b2a16;stroke-width:14;stroke-linecap:round;opacity:.55}
+.trail-dirt{fill:none;stroke:#c9a46a;stroke-width:8;stroke-linecap:round;stroke-dasharray:2 10;opacity:.85}
+.places{position:relative;display:flex;flex-direction:column;justify-content:space-around;gap:14px;min-height:100%;padding:12px 12px 16px}
+.place-row{display:flex;gap:10px}
+.place-row.left{justify-content:flex-start}
+.place-row.right{justify-content:flex-end}
+.place-row:first-child,.place-row:nth-child(2){justify-content:center}
+.place{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 8px 8px;background:radial-gradient(ellipse 50% 46% at 50% 58%,#5a3d22b3 0,#4a321ca6 60%,#3a27151a 88%,transparent 100%)}
+.sign{position:relative;z-index:1;margin:0 0 4px;padding:3px 10px 4px;font-size:12px;font-weight:700;letter-spacing:.4px;line-height:14px;color:#fbe9bd;white-space:nowrap;background:#6e4524;box-shadow:0 0 0 2px #2b170a,inset 0 2px 0 #8f5f33,inset 0 -2px 0 #4b2c14,0 4px 0 #0008;text-shadow:0 1px 0 #2b170a}
+.spots{display:flex;gap:0}
+.spot{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:2px 2px 0;background:none;border:0}
+.spot .art::after{content:"";position:absolute;left:12%;right:12%;bottom:-3px;height:8px;border-radius:50%;background:#0b0f0899;z-index:-1}
+.spot .name{padding:1px 5px;background:#0d120ccc;box-shadow:0 0 0 1px #00000099}
+.spot .cond{padding:0 4px;background:#0d120ccc}
+.spot:active .art{transform:translateY(1px)}
+.map.tight .spot .name{font-size:10px;padding:1px 3px}
+.map.tight .spot .cond{padding:0 2px}
+.places .place-mage .spot,.places .place-realms .spot{min-width:0;width:calc((var(--w) - 24px - 16px) / 5)}
+
+/* ---- B · The study's bookshelf. */
+.menu-area.study{display:flex;flex-direction:column;background:#1b1410;background-image:linear-gradient(90deg,#00000033 1px,transparent 1px),linear-gradient(#00000022 1px,transparent 1px);background-size:32px 32px,32px 16px}
+.bookcase{flex:1 0 auto;display:flex;flex-direction:column;margin:10px 8px 12px;padding:6px 6px 0;background:#3a2414;box-shadow:0 0 0 2px #1a0e06,inset 0 0 0 2px #5b3a1f,inset 0 0 0 4px #2a170b,0 8px 0 #0008}
+.shelf-row{flex:1 0 auto;display:flex;gap:6px;margin-bottom:6px}
+.bay{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding-bottom:6px;background:linear-gradient(#170d07,#24150b 70%,#2c1a0d);box-shadow:inset 0 0 0 2px #120904,inset 0 6px 0 #0d0703}
+.brass{align-self:center;margin:6px 0 2px;padding:2px 8px 3px;font-size:10px;font-weight:700;letter-spacing:.8px;line-height:12px;text-transform:uppercase;color:#2a1a08;white-space:nowrap;background:#d2ac62;box-shadow:0 0 0 1px #5a3a14,inset 0 -2px 0 #9f7838,inset 0 1px 0 #f3d699}
+.bay.has-locked{padding-bottom:18px}
+.books{flex:1;display:flex;align-items:stretch;margin:0 4px;box-shadow:0 4px 0 #3f2713,0 6px 0 #0a0503}
+.book{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:4px 0 0;background:none;border:0}
+.book .art{margin-bottom:2px}
+.book .name{width:100%;height:18px;line-height:18px;color:#f6e2b4;background:#6b4526;box-shadow:inset 0 2px 0 #8a5d34,inset 0 -2px 0 #4f3119;text-shadow:0 1px 0 #2b170a}
+.book.locked .name{color:#a89a86}
+.book .cond{position:absolute;left:50%;top:calc(100% + 7px);transform:translateX(-50%);height:12px;line-height:12px}
+.book:active .art{transform:translateY(1px)}
+
+/* ---- C · A tidy list with what each page is for. */
+.menu-area.ledger{padding:10px 12px 14px}
+.next-card{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:0 10px;margin-bottom:6px;text-align:left;background:none;border:6px solid transparent;border-image:url(assets/chrome-panel-locked.png) 21 fill / 6px stretch}
+.next-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.next-text small{font-size:9px;font-weight:700;letter-spacing:1px;color:var(--gold)}
+.next-text strong{font-size:14px;line-height:16px}
+.next-text span{font-size:11px;line-height:13px;color:#b7bdcb}
+.ledger-heading{margin:10px 0 6px;font-size:13px;font-weight:700;letter-spacing:.8px;color:#e2bf72}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ledger-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ledger-pair .cards{grid-template-columns:1fr}
+.card{display:flex;align-items:center;gap:6px;min-width:0;height:54px;padding:0 6px 0 4px;text-align:left;background:none;border:6px solid transparent;border-image:url(assets/chrome-panel-normal.png) 21 fill / 6px stretch}
+.card.locked{border-image-source:url(assets/chrome-panel-locked.png)}
+.card-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.card-text strong{font-size:13px;line-height:15px;white-space:nowrap}
+.card-text .line{font-size:11px;line-height:13px;color:#aab3c4;white-space:nowrap}
+.card-text .line.waits{color:#e3c17b}
+.card.locked strong{color:#a8acb8}
+.card:active,.next-card:active{transform:translateY(1px)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
