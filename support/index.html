@@ -1,0 +1,103 @@
+<!doctype html>
+<!--
+  The game's public support page (#3133, PO decision 2026-12-10: the App Store's Support URL is a new support page on GitHub Pages).
+  The PO approved the text on #3133 (2026-12-10), with the top line only "Spellcraft Idle". scripts/publish-public-pages.ps1 publishes it as /support/ beside /account-deletion/,
+  whose look and rules it follows: English, nothing loaded from elsewhere, and only promises the tools keep (docs/support.md).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>Spellcraft Idle support</title>
+  <style>
+    :root {
+      --background: #f7f4ee;
+      --surface: #ffffff;
+      --text: #1f1b16;
+      --muted: #5c554c;
+      --accent: #8a3f12;
+      --border: #ddd4c6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #17140f;
+        --surface: #221e18;
+        --text: #f1ebe2;
+        --muted: #c2b8aa;
+        --accent: #f0a46c;
+        --border: #3a332a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+    .publisher { color: var(--muted); margin: 0 0 1.5rem; }
+    section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.25rem 1.25rem 1rem; margin: 1rem 0; }
+    section h2 { margin-top: 1rem; }
+    ol, ul { padding-left: 1.4rem; }
+    li { margin: 0.35rem 0; }
+    a { color: var(--accent); text-underline-offset: 0.15em; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .button {
+      display: inline-block; margin: 0.5rem 0; padding: 0.75rem 1.1rem; border-radius: 10px;
+      background: var(--accent); color: var(--surface); font-weight: 600; text-decoration: none;
+    }
+    .path { font-weight: 600; }
+    footer { color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Spellcraft Idle support</h1>
+    <p class="publisher">Spellcraft Idle</p>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact">Contact us</h2>
+      <p>Send us an e-mail about anything in the game: a problem, a question or your account.</p>
+      <p><a class="button" href="mailto:sidequestcodeworks@gmail.com?subject=Spellcraft%20Idle%20support&amp;body=Player%20ID%3A%20%0APhone%20model%3A%20%0AGame%20version%3A%20%0A%0AWhat%20happened%3A%20">E-mail support</a></p>
+      <p>Address: <a href="mailto:sidequestcodeworks@gmail.com">sidequestcodeworks@gmail.com</a></p>
+      <p>To help us find your game, please include:</p>
+      <ul>
+        <li>Your player ID: tap the gear at the top right, and under <span class="path">Account</span> tap <span class="path">Copy</span> next to your Player ID.</li>
+        <li>Your phone or tablet model and the game's version, which you find under the gear, <span class="path">About</span>, "Version".</li>
+        <li>What you did, what happened and roughly when.</li>
+      </ul>
+      <p>We never ask for your password, a sign-in code or your payment details.</p>
+    </section>
+
+    <section aria-labelledby="common">
+      <h2 id="common">Common questions</h2>
+      <h3>The game says it can't reach the server</h3>
+      <p>Check that your device is online, on Wi-Fi or mobile data, and tap <span class="path">Retry</span>.
+        Your progress is saved on our server, and anything you did before the connection dropped is sent when it is back.</p>
+      <h3>The game says an update is required</h3>
+      <p>Update Spellcraft Idle in the App Store or Google Play and open it again.
+        Your progress is saved on our server, so nothing is lost.</p>
+      <h3>My progress is gone after I changed or reset my device</h3>
+      <p>Your game belongs to the Game Center or Google Play Games account you played with.
+        Sign in to the same account on the new device and open the game.
+        Game Center and Google Play Games accounts do not move between iPhone and Android.
+        If you are signed in to the same account and your progress is still missing, e-mail us with your player ID.</p>
+      <h3>Someone on a leaderboard has a name that breaks the rules</h3>
+      <p>Report the name from the leaderboard in the game, or e-mail us; we look at it, and a name that breaks the rules is replaced.</p>
+    </section>
+
+    <section aria-labelledby="delete">
+      <h2 id="delete">Delete your account</h2>
+      <p>You can delete your account in the game: tap the gear at the top right, and under <span class="path">Account</span> tap <span class="path">Delete account</span>. You can also ask us by e-mail.
+        <a href="../account-deletion/">Delete your Spellcraft Idle account</a> describes both ways.</p>
+    </section>
+
+    <footer>An e-mail you send us is used only to answer you.</footer>
+  </main>
+</body>
+</html>

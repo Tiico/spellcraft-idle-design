@@ -39,7 +39,7 @@ jobs:
             cp -R prototypes "$RUNNER_TEMP/design-pages/prototypes"
           fi
           # The game's public pages (#1052), published from the game repository's docs/public/ by scripts/publish-public-pages.ps1.
-          for page in account-deletion; do
+          for page in account-deletion support; do
             if [ -d "$page" ]; then
               cp -R "$page" "$RUNNER_TEMP/design-pages/$page"
             fi
